@@ -1,0 +1,287 @@
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+  --font-display: "Fraunces", serif;
+
+  /* Default (rose gold light) — overridden by theme classes */
+  --color-bg: #fdf7f5;
+  --color-surface: #fff8f6;
+  --color-primary: #1a1015;
+  --color-secondary: #4a3f44;
+  --color-tertiary: #7a6e72;
+  --color-line: #f0ddd8;
+  --color-line-hover: #e4ccc5;
+  --color-accent: #c27068;
+  --color-accent-soft: #fdf0ed;
+  --color-accent-text: #a85a52;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  /* ═══ Rose Gold ═══ */
+  .theme-rose-light {
+    --color-bg: #fdf7f5;
+    --color-surface: #fff8f6;
+    --color-primary: #1a1015;
+    --color-secondary: #4a3f44;
+    --color-tertiary: #7a6e72;
+    --color-line: #f0ddd8;
+    --color-line-hover: #e4ccc5;
+    --color-accent: #c27068;
+    --color-accent-soft: #fdf0ed;
+    --color-accent-text: #a85a52;
+  }
+  .theme-rose-dark {
+    --color-bg: #100d0c;
+    --color-surface: #1a1515;
+    --color-primary: #f5efed;
+    --color-secondary: #b8adaa;
+    --color-tertiary: #7d7270;
+    --color-line: #2a2120;
+    --color-line-hover: #3a2e2d;
+    --color-accent: #d4918a;
+    --color-accent-soft: #221514;
+    --color-accent-text: #e0a49e;
+  }
+
+  /* ═══ Mint ═══ */
+  .theme-mint-light {
+    --color-bg: #f5fdf9;
+    --color-surface: #f0fbf6;
+    --color-primary: #0f1a16;
+    --color-secondary: #3a4a44;
+    --color-tertiary: #687a72;
+    --color-line: #d4ede2;
+    --color-line-hover: #bee0d2;
+    --color-accent: #3d9b7a;
+    --color-accent-soft: #e8f8f0;
+    --color-accent-text: #2d7a5e;
+  }
+  .theme-mint-dark {
+    --color-bg: #0c100e;
+    --color-surface: #141a18;
+    --color-primary: #edf5f1;
+    --color-secondary: #a8b8b0;
+    --color-tertiary: #6e7d76;
+    --color-line: #1e2a25;
+    --color-line-hover: #2d3a34;
+    --color-accent: #5cc4a0;
+    --color-accent-soft: #12201a;
+    --color-accent-text: #7ad4b4;
+  }
+
+  /* ═══ Ocean ═══ */
+  .theme-ocean-light {
+    --color-bg: #f5f8fd;
+    --color-surface: #f0f5fc;
+    --color-primary: #0f1420;
+    --color-secondary: #3a4258;
+    --color-tertiary: #68728a;
+    --color-line: #d4dfef;
+    --color-line-hover: #beccdf;
+    --color-accent: #4a7fd4;
+    --color-accent-soft: #e8f0fc;
+    --color-accent-text: #3568b8;
+  }
+  .theme-ocean-dark {
+    --color-bg: #0c0e12;
+    --color-surface: #14181e;
+    --color-primary: #edf0f5;
+    --color-secondary: #a8b0be;
+    --color-tertiary: #6e7688;
+    --color-line: #1e2430;
+    --color-line-hover: #2d3442;
+    --color-accent: #6a9fe8;
+    --color-accent-soft: #121820;
+    --color-accent-text: #8cb8f0;
+  }
+
+  /* ═══ Lavender ═══ */
+  .theme-lavender-light {
+    --color-bg: #f9f5fd;
+    --color-surface: #f6f0fc;
+    --color-primary: #161020;
+    --color-secondary: #463a58;
+    --color-tertiary: #78688a;
+    --color-line: #e2d4ef;
+    --color-line-hover: #d2bee0;
+    --color-accent: #9462d4;
+    --color-accent-soft: #f2e8fc;
+    --color-accent-text: #7a48b8;
+  }
+  .theme-lavender-dark {
+    --color-bg: #0e0c12;
+    --color-surface: #18141e;
+    --color-primary: #f2edf5;
+    --color-secondary: #b4a8be;
+    --color-tertiary: #7a6e88;
+    --color-line: #261e30;
+    --color-line-hover: #362d42;
+    --color-accent: #b48ae8;
+    --color-accent-soft: #1a1222;
+    --color-accent-text: #c8a0f0;
+  }
+
+  /* ═══ Amber ═══ */
+  .theme-amber-light {
+    --color-bg: #fdfaf2;
+    --color-surface: #fcf8ee;
+    --color-primary: #1a1608;
+    --color-secondary: #504830;
+    --color-tertiary: #8a7e60;
+    --color-line: #f0e4c8;
+    --color-line-hover: #e4d6b0;
+    --color-accent: #c4942a;
+    --color-accent-soft: #fdf6e4;
+    --color-accent-text: #a07820;
+  }
+  .theme-amber-dark {
+    --color-bg: #100e08;
+    --color-surface: #1a1812;
+    --color-primary: #f5f0e4;
+    --color-secondary: #beb49e;
+    --color-tertiary: #807660;
+    --color-line: #2a2618;
+    --color-line-hover: #3a3428;
+    --color-accent: #e0b44a;
+    --color-accent-soft: #221e10;
+    --color-accent-text: #ecc870;
+  }
+
+  /* ═══ Cyan ═══ */
+  .theme-cyan-light {
+    --color-bg: #f2fcfd;
+    --color-surface: #eefafc;
+    --color-primary: #081a1c;
+    --color-secondary: #304a4e;
+    --color-tertiary: #607a80;
+    --color-line: #c8e8ee;
+    --color-line-hover: #b0d8e0;
+    --color-accent: #2a9aaa;
+    --color-accent-soft: #e4f6f8;
+    --color-accent-text: #1e8090;
+  }
+  .theme-cyan-dark {
+    --color-bg: #080e10;
+    --color-surface: #121a1c;
+    --color-primary: #e4f2f5;
+    --color-secondary: #9eb8be;
+    --color-tertiary: #607880;
+    --color-line: #182628;
+    --color-line-hover: #283638;
+    --color-accent: #4ac0d0;
+    --color-accent-soft: #101c1e;
+    --color-accent-text: #70d4e0;
+  }
+
+  /* ═══ Forest ═══ */
+  .theme-forest-light {
+    --color-bg: #f5f9f2;
+    --color-surface: #f0f6ed;
+    --color-primary: #101a0e;
+    --color-secondary: #3a4a38;
+    --color-tertiary: #687a65;
+    --color-line: #d4e4d0;
+    --color-line-hover: #c0d6ba;
+    --color-accent: #5a9a52;
+    --color-accent-soft: #e8f4e5;
+    --color-accent-text: #427a3c;
+  }
+  .theme-forest-dark {
+    --color-bg: #0a0e0a;
+    --color-surface: #141a14;
+    --color-primary: #edf5ec;
+    --color-secondary: #a8b8a6;
+    --color-tertiary: #6e7d6c;
+    --color-line: #1e2a1e;
+    --color-line-hover: #2d3a2c;
+    --color-accent: #78c470;
+    --color-accent-soft: #121e12;
+    --color-accent-text: #96d890;
+  }
+}
+
+/* Circular reveal theme transition */
+::view-transition-group(root) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+::view-transition-new(root) {
+  animation-name: reveal;
+}
+::view-transition-old(root) {
+  animation: none;
+  z-index: -1;
+}
+@keyframes reveal {
+  from { clip-path: circle(0% at var(--reveal-x, 95%) var(--reveal-y, 2%)); }
+  to   { clip-path: circle(150% at var(--reveal-x, 95%) var(--reveal-y, 2%)); }
+}
+
+/* Gentle float animation for decorative elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-6px) rotate(3deg); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-float-delayed {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: -3s;
+}
