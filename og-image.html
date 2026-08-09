@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("./public/fonts/Geist-Regular.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Geist";
+        src: url("./public/fonts/Geist-Medium.woff2") format("woff2");
+        font-weight: 500;
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("./public/fonts/GeistMono-Regular.woff2") format("woff2");
+        font-weight: 400;
+      }
+
+      :root {
+        --bg: #100d0c;
+        --surface: #1a1515;
+        --primary: #f5efed;
+        --secondary: #b8adaa;
+        --tertiary: #7d7270;
+        --line: #2a2120;
+        --accent: #d4918a;
+        --accent-soft: #221514;
+        --accent-text: #e0a49e;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        background: var(--bg);
+        font-family: "Geist", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* soft accent bloom, top-left — echoes the site's warm ground */
+      .bloom {
+        position: absolute;
+        width: 900px;
+        height: 900px;
+        left: -260px;
+        top: -420px;
+        background: radial-gradient(circle, rgba(212, 145, 138, 0.16) 0%, rgba(212, 145, 138, 0) 62%);
+      }
+      .bloom-2 {
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        right: -240px;
+        bottom: -340px;
+        background: radial-gradient(circle, rgba(212, 145, 138, 0.1) 0%, rgba(212, 145, 138, 0) 65%);
+      }
+
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 60px 60px;
+        opacity: 0.28;
+        mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 20%, transparent 75%);
+      }
+
+      .frame {
+        position: relative;
+        height: 100%;
+        padding: 64px 72px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-bottom: 130px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(212, 145, 138, 0.22);
+        color: var(--accent-text);
+        font-size: 17px;
+        font-weight: 500;
+        align-self: flex-start;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 0 5px rgba(212, 145, 138, 0.16);
+      }
+
+      h1 {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 92px;
+        line-height: 1.04;
+        letter-spacing: -0.015em;
+        color: var(--primary);
+        margin-top: 40px;
+      }
+
+      .role {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 22px;
+        font-size: 26px;
+      }
+      .role .title { color: var(--secondary); font-weight: 500; }
+      .role .slash { color: var(--accent); opacity: 0.55; }
+      .role .stack { color: var(--tertiary); font-size: 22px; }
+
+      .tags {
+        display: flex;
+        gap: 10px;
+        margin-top: 34px;
+      }
+      .tag {
+        font-family: "Geist Mono", monospace;
+        font-size: 16px;
+        color: var(--tertiary);
+        padding: 8px 15px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+      }
+
+      .foot {
+        position: absolute;
+        left: 72px;
+        right: 72px;
+        bottom: 52px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+      }
+      .domain {
+        font-family: "Geist Mono", monospace;
+        font-size: 22px;
+        color: var(--accent-text);
+        letter-spacing: 0.01em;
+      }
+      .mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 15px;
+        background: var(--accent);
+        color: #1a1015;
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bloom"></div>
+    <div class="bloom-2"></div>
+    <div class="grid"></div>
+
+    <div class="frame">
+      <div>
+        <div class="pill"><span class="dot"></span>Open to opportunities</div>
+        <h1>Rashmita Parmanik</h1>
+        <div class="role">
+          <span class="title">Software Engineer</span>
+          <span class="slash">///</span>
+          <span class="stack">React, Node.js, Java, Automation, AI</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Full-stack</span>
+          <span class="tag">AI &amp; LLMs</span>
+          <span class="tag">WebGL</span>
+          <span class="tag">Test automation</span>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span class="domain">rashmitaparmanik.com</span>
+        <span class="mark">R</span>
+      </div>
+    </div>
+  </body>
+</html>

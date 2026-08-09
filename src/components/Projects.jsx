@@ -3,16 +3,28 @@ import {
   Folder,
   ArrowUpRight,
   GithubLogo,
+  Globe,
 } from "@phosphor-icons/react";
 import SectionLabel from "./SectionLabel";
 import Divider from "./Divider";
 
+import raspy from "../assets/raspy.JPG";
 import logpulse from "../assets/distributed-log-processing-system.JPG";
 import ytlearning from "../assets/youtube-learning-companion.JPG";
 import outfit from "../assets/outfit-studio.JPG";
 import budget from "../assets/budgetpic1.JPG";
 
 const featured = [
+  {
+    id: 0,
+    title: "Raspy",
+    description:
+      "Local-first photo editor recreating the iPhone Photos editor in the browser — no upload, no account, nothing leaves the device. 15 adjustments run in a single-pass WebGL2 shader in linear light for a live preview. Opens HEIC anywhere via a libheif WASM worker, exports off the main thread, and falls back to Canvas 2D when WebGL is lost.",
+    tech: ["React 19", "TypeScript", "WebGL2", "WebAssembly", "Web Workers", "PWA"],
+    src: raspy,
+    live: "https://raspy.rashmitaparmanik.com",
+    code: "https://github.com/RashP07/raspy",
+  },
   {
     id: 1,
     title: "LogPulse",
@@ -59,12 +71,9 @@ const Projects = () => {
         <SectionLabel icon={Folder}>Projects</SectionLabel>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {featured.map((project, i) => (
-            <a
+            <div
               key={project.id}
-              href={project.code}
-              target="_blank"
-              rel="noreferrer"
-              className="group block rounded-xl overflow-hidden bg-surface border border-line hover:border-accent/30 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300"
+              className="group relative rounded-xl overflow-hidden bg-surface border border-line hover:border-accent/30 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300"
             >
               {/* Image with number overlay */}
               <div className="relative overflow-hidden border-b border-line">
@@ -76,6 +85,15 @@ const Projects = () => {
                 <span className="absolute top-3 left-3 w-6 h-6 rounded-full bg-bg/90 backdrop-blur-sm border border-line flex items-center justify-center text-[11px] font-mono text-secondary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
+                {project.live && (
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-bg/90 backdrop-blur-sm border border-line text-[10px] font-mono text-secondary">
+                    <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-40 animate-ping" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                    </span>
+                    Live
+                  </span>
+                )}
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
@@ -83,7 +101,15 @@ const Projects = () => {
               <div className="p-4">
                 <div className="flex items-center justify-between mb-1.5">
                   <h3 className="text-lg font-display text-primary group-hover:text-accent-text transition-colors duration-200">
-                    {project.title}
+                    {/* Stretched link — makes the whole card clickable */}
+                    <a
+                      href={project.live || project.code}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="after:absolute after:inset-0 after:content-['']"
+                    >
+                      {project.title}
+                    </a>
                   </h3>
                   <ArrowUpRight
                     size={14}
@@ -104,8 +130,30 @@ const Projects = () => {
                     </span>
                   ))}
                 </div>
+                {project.live && (
+                  <div className="relative z-10 mt-3 flex items-center gap-3">
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[12px] font-medium text-accent-text hover:text-accent transition-colors duration-200"
+                    >
+                      <Globe size={13} weight="duotone" />
+                      {project.live.replace(/^https?:\/\//, "")}
+                    </a>
+                    <a
+                      href={project.code}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[12px] font-medium text-tertiary hover:text-accent-text transition-colors duration-200"
+                    >
+                      <GithubLogo size={13} weight="duotone" />
+                      Code
+                    </a>
+                  </div>
+                )}
               </div>
-            </a>
+            </div>
           ))}
         </div>
 

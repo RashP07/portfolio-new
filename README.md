@@ -1,70 +1,59 @@
-# Getting Started with Create React App
+# rashmitaparmanik.com
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio for Rashmita Parmanik — live at
+**[rashmitaparmanik.com](https://rashmitaparmanik.com)**.
 
-## Available Scripts
+A single-page site built with React 18, Vite and Tailwind CSS 4. Seven accent
+themes (rose gold, mint, ocean, lavender, amber, cyan, forest) each with a light
+and dark variant, persisted to `localStorage` and swapped through a
+`startViewTransition` reveal.
 
-In the project directory, you can run:
+## Projects featured
 
-### `npm start`
+| Project | Live | Code |
+| --- | --- | --- |
+| Raspy — local-first browser photo editor | [raspy.rashmitaparmanik.com](https://raspy.rashmitaparmanik.com) | [RashP07/raspy](https://github.com/RashP07/raspy) |
+| LogPulse — distributed log processing | — | [repo](https://github.com/RashP07/disrtibuted-log-processing-system) |
+| YouTube Learning Companion | — | [repo](https://github.com/RashP07/youtube-learning-companion) |
+| Budget Tracker | — | [repo](https://github.com/RashP07/budget-tracker) |
+| Outfit Studio | — | [repo](https://github.com/RashP07/outfit-studio) |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Develop
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm run dev      # vite dev server
+npm run build    # production build to dist/
+npm run preview  # serve the build locally
+```
 
-### `npm test`
+Requires Node 22.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Social preview image
 
-### `npm run build`
+`public/og.png` (1200×630) is referenced by the Open Graph and Twitter tags in
+`index.html`. It is rendered from `og-image.html`, so edit that file and
+re-shoot it rather than touching the PNG:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files \
+  --virtual-time-budget=6000 --window-size=1200,630 --force-device-scale-factor=1 \
+  --screenshot=public/og.png "file://$PWD/og-image.html"
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+index.html            document head — title, canonical, Open Graph tags
+public/               fonts (Geist, Geist Mono) and favicon
+src/index.css         Tailwind theme tokens, one class per theme × mode
+src/App.jsx           theme/mode state, section layout
+src/components/       Header, Hero, About, Experience, Skills,
+                      Projects, Contact, Footer, MobileNav, decorative layers
+src/assets/           project screenshots and skill icons
+```
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Adding a project means one entry in the `featured` array in
+`src/components/Projects.jsx`. Give it a `live` URL and the card gains a Live
+badge plus separate site and code links.
