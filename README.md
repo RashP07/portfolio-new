@@ -29,6 +29,16 @@ npm run preview  # serve the build locally
 
 Requires Node 22.
 
+## Analytics
+
+PostHog's slim build (~50 KB gzipped), loaded from `src/analytics.js` in
+production builds only, as a separate chunk fetched after the page's load
+event. It records the page view, page leave, and a `link_clicked` event with
+the `href` and text of any link followed. It keeps its identifier in
+memory rather than a cookie, so there is nothing to consent to and no banner;
+the trade-off is that a returning visitor counts as new. It shares a PostHog
+project with Raspy — filter on `$host` to separate the two.
+
 ## Social preview image
 
 `public/og.png` (1200×630) is referenced by the Open Graph and Twitter tags in
@@ -49,6 +59,7 @@ index.html            document head — title, canonical, Open Graph tags
 public/               fonts (Geist, Geist Mono) and favicon
 src/index.css         Tailwind theme tokens, one class per theme × mode
 src/App.jsx           theme/mode state, section layout
+src/analytics.js      PostHog init, lazy-loaded from main.jsx
 src/components/       Header, Hero, About, Experience, Skills,
                       Projects, Contact, Footer, MobileNav, decorative layers
 src/assets/           project screenshots and skill icons
