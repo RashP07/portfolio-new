@@ -101,7 +101,7 @@ const Projects = () => {
                 <img
                   src={project.src}
                   alt={project.title}
-                  className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full aspect-[1200/630] object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 left-3 w-6 h-6 rounded-full bg-bg/90 backdrop-blur-sm border border-line flex items-center justify-center text-[11px] font-mono text-secondary">
                   {String(i + 1).padStart(2, "0")}
