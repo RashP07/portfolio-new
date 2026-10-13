@@ -9,6 +9,8 @@ import SectionLabel from "./SectionLabel";
 import Divider from "./Divider";
 
 import raspy from "../assets/raspy.JPG";
+import caret from "../assets/caret-ui.JPG";
+import storyStudio from "../assets/story-studio.JPG";
 import logpulse from "../assets/distributed-log-processing-system.JPG";
 import ytlearning from "../assets/youtube-learning-companion.JPG";
 import outfit from "../assets/outfit-studio.JPG";
@@ -24,6 +26,25 @@ const featured = [
     src: raspy,
     live: "https://raspy.rashmitaparmanik.com",
     code: "https://github.com/RashP07/raspy",
+  },
+  {
+    id: 5,
+    title: "Caret",
+    description:
+      "Open-source library of 41 accessible React components on Base UI, from forms, menus, dialogs, and tables to agent interfaces like a chat with its trace, run timelines, and streaming logs. Eight themes in light and dark from a token solver that fails the build if any color pairing drops below its contrast target. Every control has a full keyboard path, and motion respects reduced-motion settings.",
+    tech: ["React 19", "TypeScript", "Tailwind CSS v4", "Base UI", "Motion"],
+    src: caret,
+    live: "https://caretui.rashmitaparmanik.com",
+    code: "https://github.com/RashP07/caret-ui",
+  },
+  {
+    id: 6,
+    title: "Story Studio",
+    description:
+      "Browser-based editor for aesthetic Instagram stories and posts. Drop in photos, pick a layout (polaroids, arches, film strip, torn page or freeform), reshape frames, and switch between soft paper and bold colour themes, with stickers, captions, and undo/redo. A live Instagram story preview shows the result before it exports as a PNG up to 4K, right in the browser.",
+    tech: ["JavaScript", "Canvas API", "HTML", "CSS", "Cloudflare"],
+    src: storyStudio,
+    live: "https://storystudio.rashmitaparmanik.com",
   },
   {
     id: 1,
@@ -141,15 +162,17 @@ const Projects = () => {
                       <Globe size={13} weight="duotone" />
                       {project.live.replace(/^https?:\/\//, "")}
                     </a>
-                    <a
-                      href={project.code}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[12px] font-medium text-tertiary hover:text-accent-text transition-colors duration-200"
-                    >
-                      <GithubLogo size={13} weight="duotone" />
-                      Code
-                    </a>
+                    {project.code && (
+                      <a
+                        href={project.code}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-[12px] font-medium text-tertiary hover:text-accent-text transition-colors duration-200"
+                      >
+                        <GithubLogo size={13} weight="duotone" />
+                        Code
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
