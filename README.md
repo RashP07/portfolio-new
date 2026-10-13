@@ -37,7 +37,8 @@ event. It records the page view, page leave, and a `link_clicked` event with
 the `href` and text of any link followed. It keeps its identifier in
 memory rather than a cookie, so there is nothing to consent to and no banner;
 the trade-off is that a returning visitor counts as new. It shares a PostHog
-project with Raspy — filter on `$host` to separate the two.
+project with Raspy; every event carries `site: "portfolio"` (Raspy's carry
+`site: "raspy"`), so filter on that.
 
 ## Social preview image
 

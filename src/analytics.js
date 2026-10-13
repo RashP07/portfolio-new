@@ -2,8 +2,8 @@
 // surveys. Half the size of the default bundle.
 import posthog from "posthog-js/dist/module.slim";
 
-// Public project token: it can write events, never read them. Shared with
-// Raspy's project; filter by $host to tell the two sites apart.
+// Public project token: it can write events, never read them. The project is
+// shared with Raspy; every event here carries site: "portfolio" to filter on.
 const POSTHOG_TOKEN = "phc_mQ9BnAswsrtCSW9NrTgYwAdNnyyMTDSuEwS3teT3Dg5J";
 
 posthog.init(POSTHOG_TOKEN, {
@@ -20,6 +20,9 @@ posthog.init(POSTHOG_TOKEN, {
   advanced_disable_flags: true,
   disable_external_dependency_loading: true,
 });
+// A super property, sent with every event from here on. Safe to register once:
+// with memory persistence and no opt-out there is nothing that could clear it.
+posthog.register({ site: "portfolio" });
 posthog.capture("$pageview");
 
 // Stands in for autocapture, which the slim build leaves out: which project,
