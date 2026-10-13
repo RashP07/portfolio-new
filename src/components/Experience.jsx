@@ -10,13 +10,14 @@ import Divider from "./Divider";
 const experiences = [
   {
     id: 1,
-    role: "Software Development Engineer in Test (SDET)",
+    role: "SDET (API & Automation Testing)",
     company: "Coforge Limited",
     date: "Oct 2024 — Present",
     highlights: [
-      "Designed Playwright/JavaScript automation frameworks for enterprise Node.js and React apps, reducing manual testing effort by ~40%",
-      "Developed and executed 70+ test scenarios per release — functional, regression, and integration flows with API validation via Postman and REST Assured",
-      "Managed defect lifecycle in Jira with >90% closure rate, identifying edge cases across frontend-backend integration points",
+      "Wrote and maintained automation tooling in JavaScript and Node.js for enterprise React and Node applications — reusable page objects, fixtures, and shared helper libraries — cutting manual regression effort by ~40%",
+      "Read and debugged application code with developers to isolate root causes across the React frontend and Node.js/REST backend, then verified fixes at both UI and API level",
+      "Automated API test suites for REST endpoints using Postman and REST Assured, asserting status codes, response schemas, and data consistency against the backing databases",
+      "Delivered 70+ test scenarios per release in an Agile team and tracked defects to >90% closure in Jira, working day to day in Git with feature branches and code review",
     ],
     active: true,
   },
